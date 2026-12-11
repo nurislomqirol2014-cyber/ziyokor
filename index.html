@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIYOKOR — Kitoblar olami</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8f1;color:#38271d}
+header{background:linear-gradient(135deg,#ff781e,#f04d12);color:white;padding:27px 20px 32px;border-radius:0 0 28px 28px}
+header h1{font-size:32px;margin:0 0 8px}
+header p{margin:5px 0}
+main{max-width:900px;margin:auto;padding:18px}
+.search{display:flex;gap:8px;margin:15px 0}
+input,textarea{padding:13px;border:1px solid #f2c7a7;border-radius:12px;font-size:15px;width:100%;background:white}
+button{border:0;border-radius:12px;padding:12px 16px;background:#f47721;color:white;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.menu button{white-space:nowrap}
+.menu button.active{background:#9d4517}
+h2{color:#bd541b}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.book{background:white;border-radius:17px;padding:12px;box-shadow:0 3px 12px #e8cbb5}
+.cover{height:125px;border-radius:12px;background:linear-gradient(145deg,#ffad53,#e95717);display:grid;place-items:center;font-size:48px}
+.book h3{font-size:16px;margin:10px 0 5px}
+.book p{font-size:12px;color:#876c5a}
+.book button{padding:9px;font-size:12px;margin:3px 0}
+.panel{background:white;padding:18px;border-radius:18px;margin:15px 0;box-shadow:0 3px 12px #ead7c8}
+.hidden{display:none}
+footer{text-align:center;color:#a87959;padding:25px}
+textarea{min-height:85px;resize:vertical}
+.small{font-size:13px;color:#866b59}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧡 ZIYOKOR</h1>
+  <h2 style="color:white">Salom! Kitoblar olamiga xush kelibsiz!</h2>
+  <p>Bilim sari eng go‘zal yo‘l!</p>
+  <p>📚 O‘qi • 🎧 Tingla • 🏆 Yutuqqa erish</p>
+</header>
+
+<main>
+  <div class="search">
+    <input id="search" placeholder="🔎 Kitob nomini qidiring...">
+    <button onclick="voiceSearch()">🎤</button>
+  </div>
+
+  <nav class="menu">
+    <button class="active" onclick="show('home',this)">🏠 Bosh sahifa</button>
+    <button onclick="show('library',this)">📚 Kitoblar</button>
+    <button onclick="show('favorites',this)">❤️ Sevimlilar</button>
+    <button onclick="show('rank',this)">🏆 Reyting</button>
+    <button onclick="show('profile',this)">👤 Profil</button>
+  </nav>
+
+  <section id="home">
+    <div class="panel">
+      <h2>✨ ZIYOKORga xush kelibsiz!</h2>
+      <p>Yangi bilimlar, qiziqarli kitoblar va ajoyib yutuqlar sizni kutmoqda.</p>
+      <b>🎯 Maqsad: har kuni kitob o‘qish!</b>
+    </div>
+    <h2>⭐ Tavsiya etilgan kitoblar</h2>
+    <div class="books" id="homeBooks"></div>
+  </section>
+
+  <section id="library" class="hidden">
+    <h2>📚 Bizning kutubxona</h2>
+    <p class="small">Kutubxonada 100 ta kitob uchun joy ajratiladi.</p>
+    <div class="books" id="allBooks"></div>
+  </section>
+
+  <section id="favorites" class="hidden">
+    <h2>❤️ Sevimli kitoblarim</h2>
+    <div class="books" id="favBooks"></div>
+  </section>
+
+  <section id="read" class="hidden">
+    <button onclick="show('library')">← Orqaga</button>
+    <div class="panel">
+      <h2 id="readTitle"></h2>
+      <p id="readDescription"></p>
+      <p>Bu kitobning to‘liq matni kutubxonaga qonuniy ruxsat bilan qo‘shilganda shu yerda o‘qiladi.</p>
+      <button onclick="show('quiz')">📝 Kitob bo‘yicha test</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <h2>🧠 Bilim sinovi</h2>
+    <div class="panel">
+      <p id="question">Kitobni o‘qib, test savollariga tayyorlaning!</p>
+      <div id="answers"></div>
+      <p id="result"></p>
+      <button onclick="certificate()">🏆 Sertifikatni tekshirish</button>
+    </div>
+  </section>
+
+  <section id="certificate" class="hidden">
+    <div class="panel" style="text-align:center;border:5px double #ed8a37">
+      <h1 style="color:#e66c1c">🏆 ZIYOKOR</h1>
+      <h2>SERTIFIKAT</h2>
+      <p>Tabriklaymiz!</p>
+      <h2 id="certName">Kitobxon</h2>
+      <p>Bilim sinovidan muvaffaqiyatli o‘tdi.</p>
+      <h1>⭐ 80%+</h1>
+      <p>ZIYOKOR elektron kutubxonasi</p>
+      <button onclick="window.print()">🖨️ Chop etish / PDF</button>
+    </div>
+  </section>
+
+  <section id="rank" class="hidden">
+    <h2>🏆 Kitobxonlar reytingi</h2>
+    <div class="panel">
+      <p>🥇 1. Bilimdon kitobxon</p>
+      <p>🥈 2. Faol kitobxon</p>
+      <p>🥉 3. Yangi kitobxon</p>
+      <p class="small">Bu hozircha namunaviy reyting. Haqiqiy umumiy reyting uchun foydalanuvchilar bazasi kerak.</p>
+    </div>
+  </section>
+
+  <section id="profile" class="hidden">
+    <h2>👤 Shaxsiy kabinet</h2>
+    <div class="panel">
+      <input id="username" placeholder="Ismingizni kiriting">
+      <button onclick="saveName()">Saqlash</button>
+      <p id="welcome"></p>
+      <p>❤️ Sevimli kitoblar: <b id="favCount">0</b></p>
+    </div>
+    <div class="panel">
+      <h3>⏰ O‘qish eslatmasi</h3>
+      <input type="time" id="reminder">
+      <button onclick="setReminder()">Eslatmani saqlash</button>
+      <p id="reminderText"></p>
+    </div>
+  </section>
+
+  <section id="remark" class="panel">
+    <h2>💬 Remark — kitobxonlar fikri</h2>
+    <textarea id="comment" placeholder="Kitob haqida fikringizni yozing..."></textarea>
+    <button onclick="addComment()">Fikr bildirish</button>
+    <div id="comments"></div>
+  </section>
+
+  <footer>🧡 ZIYOKOR — Bilim sari eng go‘zal yo‘l!</footer>
+</main>
+
+<script>
+const books=[
+ ["Alpomish","Xalq dostoni","📕","Qahramonlik va sadoqat haqida."],
+ ["Robinzon Kruzo","Daniel Defo","📘","Sarguzasht va tirishqoqlik haqida."],
+ ["Tom Soyer","Mark Tven","📗","Bolalik va sarguzashtlar haqida."],
+ ["Alice mo‘jizalar mamlakatida","Lyuis Kerroll","📙","Sehrli va qiziqarli sayohat."],
+ ["Sherlok Xolms","Artur Konan Doyl","📔","Sirli voqealar va topqirlik."],
+ ["Gulliverning sayohatlari","Jonatan Svift","📒","G‘aroyib sayohatlar haqida."]
+];
+
+let favorites=JSON.parse(localStorage.getItem("favs")||"[]");
+let currentBook=null;
+
+function card(book){
+let i=books.indexOf(book);
+return `<div class="book">
+<div class="cover">${book[2]}</div>
+<h3>${book[0]}</h3>
+<p>${book[1]}</p>
+<p>${book[3]}</p>
+<button onclick="readBook(${i})">📖 O‘qish</button>
+<button onclick="favorite(${i})">❤️</button>
+<button onclick="shareBook(${i})">↗ Ulashish</button>
+</div>`;
+}
+function render(){
+homeBooks.innerHTML=books.slice(0,4).map(card).join("");
+allBooks.innerHTML=books.map(card).join("");
+favBooks.innerHTML=favorites.length?favorites.map(i=>card(books[i])).join(""):"Hali sevimli kitob yo‘q.";
+favCount.textContent=favorites.length;
+}
+function show(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+if(id==="favorites")render();
+}
+function readBook(i){
+currentBook=i;
+readTitle.textContent=books[i][0];
+readDescription.textContent=books[i][3];
+show("read");
+}
+function favorite(i){
+if(favorites.includes(i))favorites=favorites.filter(x=>x!==i);
+else favorites.push(i);
+localStorage.setItem("favs",JSON.stringify(favorites));
+render();
+}
+function shareBook(i){
+if(navigator.share)navigator.share({title:books[i][0],text:books[i][3]});
+else alert("Kitob: "+books[i][0]);
+}
+search.addEventListener("input",()=>{
+let q=search.value.toLowerCase();
+allBooks.innerHTML=books.filter(b=>b.join(" ").toLowerCase().includes(q)).map(card).join("");
+show("library");
+});
+function voiceSearch(){
+let Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Speech){alert("Ovozli qidiruv ushbu brauzerda ishlamasligi mumkin.");return;}
+let r=new Speech();r.lang="uz-UZ";
+r.onresult=e=>{search.value=e.results[0][0].transcript;search.dispatchEvent(new Event("input"));};
+r.start();
+}
+function saveName(){
+localStorage.setItem("name",username.value);
+welcome.textContent="Salom, "+username.value+"!";
+certName.textContent=username.value||"Kitobxon";
+}
+if(localStorage.getItem("name")){
+username.value=localStorage.getItem("name");
+welcome.textContent="Salom, "+username.value+"!";
+}
+function setReminder(){
+localStorage.setItem("reminder",reminder.value);
+reminderText.textContent="Eslatma vaqti: "+reminder.value;
+alert("Eslatma vaqti saqlandi. Bildirishnoma keyingi bosqichda ulanadi.");
+}
+function addComment(){
+let c=comment.value.trim();
+if(!c)return;
+let list=JSON.parse(localStorage.getItem("comments")||"[]");
+list.push(c);localStorage.setItem("comments",JSON.stringify(list));
+comment.value="";renderComments();
+}
+function renderComments(){
+comments.innerHTML=JSON.parse(localStorage.getItem("comments")||"[]")
+.map(c=>"<p>💬 "+c.replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</p>").join("");
+}
+let questions=[
+{q:"Kitobni o‘qish nima beradi?",a:["Bilim va tushuncha","Hech narsa","Faqat vaqt oladi"],correct:0},
+{q:"Qahramonlar nima orqali taniladi?",a:["Faqat kiyimi","Xatti-harakati","Faqat ismi"],correct:1},
+{q:"Kitobxon nimaga e'tibor beradi?",a:["Mazmuniga","Faqat muqovasiga","Rangiga"],correct:0},
+{q:"O‘qilgan kitobni tushunish uchun nima qilish kerak?",a:["Mazmunini anglash","Uni yopish","Uni yashirish"],correct:0},
+{q:"Kitobdan qanday foydalanish foydali?",a:["O‘qib, fikrlash","O‘qimaslik","Yirtish"],correct:0}
+];
+let answersGiven=[];
+function startQuiz(){
+answersGiven=[];
+let q=questions[0];
+question.textContent=q.q;
+answers.innerHTML=q.a.map((a,i)=>`<p><button onclick="answer(${i})">${a}</button></p>`).join("");
+}
+function answer(i){
+answersGiven.push(i===questions[answersGiven.length].correct);
+let n=answersGiven.length;
+if(n===questions.length){
+let score=Math.round(answersGiven.filter(Boolean).length/questions.length*100);
+result.textContent="Natija: "+score+"%. "+(score>=80?"Tabriklaymiz! Sertifikat olishingiz mumkin.":"Yana urinib ko‘ring.");
+localStorage.setItem("lastScore",score);
+answers.innerHTML="";
+}else{
+let q=questions[n];question.textContent=q.q;
+answers.innerHTML=q.a.map((a,j)=>`<p><button onclick="answer(${j})">${a}</button></p>`).join("");
+}
+}
+function certificate(){
+let score=Number(localStorage.getItem("lastScore")||0);
+if(score>=80)show("certificate");
+else alert("Sertifikat uchun kamida 80% natija kerak. Avval testni bajaring.");
+}
+render();renderComments();startQuiz();
+</script>
+</body>
+</html>
